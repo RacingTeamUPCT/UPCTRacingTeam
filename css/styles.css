@@ -1890,6 +1890,8 @@ html.is-leaving main, html.is-leaving .site-footer { opacity: 0; transition: opa
 .post h3 a:hover, .post h3 a:focus-visible { color: var(--accent); }
 .post__video, .post__media { display: block; width: 100%; }
 .post__video { aspect-ratio: 16 / 9; background: #000; object-fit: contain; }
+/* Portada vertical en la tarjeta: se ve entera (sin recortar a 3:2) */
+.post__media--vertical img { width: auto; max-width: 100%; max-height: min(78vh, 560px); aspect-ratio: auto; object-fit: contain; margin-inline: auto; }
 .post__more { align-self: flex-start; margin-top: 0.25rem; }
 @media (min-width: 900px) { .post--wide { grid-column: span 2; } }
 .blog-articulo figure .post__video { aspect-ratio: 16 / 9; }

@@ -57,7 +57,7 @@
 
   /* Foto principal de una noticia: «foto» suelta o la primera de «fotos» */
   UPCT.postCover = function (p) {
-    if (p.fotos && p.fotos.length) { return { src: p.fotos[0].src, alt: photoAlt(p.fotos[0]) }; }
+    if (p.fotos && p.fotos.length) { return { src: p.fotos[0].src, alt: photoAlt(p.fotos[0]), ancho: p.fotos[0].ancho, alto: p.fotos[0].alto }; }
     if (p.foto) { return { src: p.foto, alt: p.fotoAlt || '' }; }
     return null;
   };
@@ -99,7 +99,7 @@
     var cover = UPCT.postCover(p);
     var media = p.video
       ? UPCT.postVideo(p)
-      : (cover ? '<a class="post__media" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(cover.src) + '" alt="' + esc(cover.alt) + '" loading="lazy" decoding="async"></a>' : '');
+      : (cover ? '<a class="post__media' + (cover.alto > cover.ancho ? ' post__media--vertical' : '') + '" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + esc(cover.src) + '" alt="' + esc(cover.alt) + '" loading="lazy" decoding="async"></a>' : '');
     var excerpt = UPCT.postExcerpt(p);
     return '<li class="post' + (wide ? ' post--wide' : '') + '" data-reveal>' +
       '<div class="post__meta"><span class="post__cat">' + esc(p.categoria || '') + '</span><span>' + esc(UPCT.formatDate(p.fecha)) + '</span></div>' +
