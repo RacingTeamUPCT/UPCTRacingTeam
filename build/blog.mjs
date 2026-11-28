@@ -39,6 +39,7 @@ function parseFile(file) {
     post.video = String(fm.video);
     if (fm.poster) post.poster = String(fm.poster);
     if (fm.videoAlt) post.videoAlt = String(fm.videoAlt);
+    if (fm.videoVertical === true) post.videoVertical = true;
   }
   if (fm.imagen) {
     if (!fm.imagenAlt) fail(file, '«imagen» necesita su descripción en «imagenAlt»');

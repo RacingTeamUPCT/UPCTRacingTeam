@@ -38,7 +38,7 @@
   /* Vídeo de una noticia (con controles). preload="metadata" + #t=0.1 muestra un fotograma sin descargarlo entero. */
   UPCT.postVideo = function (p) {
     if (!p.video) { return ''; }
-    return '<video class="post__video" controls playsinline preload="metadata"' + (p.poster ? ' poster="' + esc(p.poster) + '"' : '') + ' src="' + esc(p.video) + (p.poster ? '' : '#t=0.1') + '"' +
+    return '<video class="post__video' + (p.videoVertical ? ' post__video--vertical' : '') + '" controls playsinline preload="metadata"' + (p.poster ? ' poster="' + esc(p.poster) + '"' : '') + ' src="' + esc(p.video) + (p.poster ? '' : '#t=0.1') + '"' +
       ' aria-label="' + esc(p.videoAlt || p.titulo) + '"></video>';
   };
 
