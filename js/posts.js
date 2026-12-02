@@ -79,16 +79,30 @@
   UPCT.postArticle = function (p) {
     p = UPCT.loc(p);
     var cover = UPCT.postCover(p);
+    var body = p.cuerpo || [];
+    /* Un párrafo que sea solo «[[video]]» o «[[fotos]]» coloca el vídeo o las fotos en ese punto del texto (y no arriba) */
+    var inlineVideo = !!p.video && body.indexOf('[[video]]') !== -1;
+    var inlineFotos = !!(p.fotos && p.fotos.length) && body.indexOf('[[fotos]]') !== -1;
+    var videoHtml = p.video ? '<figure>' + UPCT.postVideo(p) + '</figure>' : '';
     var media = p.video
-      ? '<figure>' + UPCT.postVideo(p) + '</figure>'
-      : (p.fotos && p.fotos.length ? UPCT.postGallery(p) : (cover ? '<figure><img src="' + esc(cover.src) + '" alt="' + esc(cover.alt) + '" decoding="async"></figure>' : ''));
+      ? (inlineVideo ? '' : videoHtml)
+      : (p.fotos && p.fotos.length ? (inlineFotos ? '' : UPCT.postGallery(p)) : (cover ? '<figure><img src="' + esc(cover.src) + '" alt="' + esc(cover.alt) + '" decoding="async"></figure>' : ''));
+    var bodyHtml = body.map(function (t) {
+      if (t === '[[video]]') { return videoHtml; }
+      if (t === '[[fotos]]') { return UPCT.postGallery(p); }
+      /* Lista: bloque cuyas líneas empiezan por «- » */
+      if (t.indexOf('- ') === 0) {
+        return '<ul class="post__list">' + t.split('\n').map(function (l) { return '<li>' + UPCT.richText(l.replace(/^- /, '')) + '</li>'; }).join('') + '</ul>';
+      }
+      return '<p>' + UPCT.richText(t) + '</p>';
+    }).join('');
     return '<div class="blog-articulo">' +
       '<p><a class="link-line" href="blog.html">Volver al blog</a></p>' +
       media +
       '<div class="post__meta"><span class="post__cat">' + esc(p.categoria || '') + '</span><span>' + esc(UPCT.formatDate(p.fecha)) + '</span>' +
         (p.autor ? '<span>' + esc(p.autor) + '</span>' : '') + '</div>' +
       '<h1>' + esc(p.titulo) + '</h1>' +
-      (p.cuerpo || []).map(function (t) { return '<p>' + UPCT.richText(t) + '</p>'; }).join('') +
+      bodyHtml +
     '</div>';
   };
 

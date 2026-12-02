@@ -1895,6 +1895,10 @@ html.is-leaving main, html.is-leaving .site-footer { opacity: 0; transition: opa
 .post__more { align-self: flex-start; margin-top: 0.25rem; }
 @media (min-width: 900px) { .post--wide { grid-column: span 2; } }
 .blog-articulo figure .post__video { aspect-ratio: 16 / 9; }
+.blog-articulo figure { margin: 1.5rem 0; }
+.blog-articulo .post__list { margin: 0 0 1rem; padding-left: 1.25rem; }
+.blog-articulo .post__list li { margin: 0.35rem 0; }
+.blog-articulo .post-gallery { margin: 1.5rem 0; }
 /* Vídeo vertical (videoVertical: true en la noticia): se ve entero, sin franjas negras a los lados */
 .post__video.post__video--vertical, .blog-articulo figure .post__video.post__video--vertical { aspect-ratio: 9 / 16; width: auto; max-width: 100%; height: min(78vh, 640px); margin-inline: auto; background: transparent; }
 .blog-articulo a.link-line { overflow-wrap: anywhere; }

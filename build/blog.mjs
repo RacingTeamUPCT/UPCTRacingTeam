@@ -12,7 +12,12 @@ function fail(file, msg) { throw new Error(`content/blog/${file}: ${msg}`); }
 
 /* Párrafos: bloques separados por una línea en blanco; los saltos de línea dentro de un bloque se unen con un espacio */
 function paragraphs(text) {
-  return String(text || '').split(/\r?\n\s*\r?\n/).map((p) => p.replace(/\s*\r?\n\s*/g, ' ').trim()).filter(Boolean);
+  return String(text || '').split(/\r?\n\s*\r?\n/).map((p) => {
+    const lines = p.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    /* Un bloque en el que todas las líneas empiezan por «- » es una lista: se guarda con saltos de línea */
+    if (lines.length && lines.every((l) => l.startsWith('- '))) return lines.join('\n');
+    return p.replace(/\s*\r?\n\s*/g, ' ').trim();
+  }).filter(Boolean);
 }
 
 function size(src) {
